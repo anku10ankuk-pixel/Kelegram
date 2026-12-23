@@ -40,6 +40,14 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            // Robolectric downloads its Android runtime on first use; point it at the
+            // canonical Maven Central host, which is less likely to rate limit CI.
+            all { test ->
+                test.systemProperty(
+                    "robolectric.dependency.repo.url",
+                    "https://repo.maven.apache.org/maven2",
+                )
+            }
         }
     }
 

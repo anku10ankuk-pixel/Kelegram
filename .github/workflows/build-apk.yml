@@ -50,6 +50,35 @@ jobs:
           echo "::error::assembleDebug failed after 3 attempts"
           exit 1
 
+      # Robolectric resolves its Android runtime from Maven at test time. Cache it and
+      # pre-fetch with retries so a rate limited mirror cannot fail the build.
+      - name: Cache Robolectric Android runtime
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-android-all-instrumented-14-robolectric-10818077-i7
+
+      - name: Pre-fetch Robolectric runtime
+        run: |
+          VERSION="14-robolectric-10818077-i7"
+          JAR_DIR="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$VERSION"
+          JAR="$JAR_DIR/android-all-instrumented-$VERSION.jar"
+          if [ -s "$JAR" ]; then
+            echo "Robolectric runtime already cached"
+            exit 0
+          fi
+          mkdir -p "$JAR_DIR"
+          for base in "https://repo.maven.apache.org/maven2" "https://repo1.maven.org/maven2"; do
+            if curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
+              -o "$JAR" "$base/org/robolectric/android-all-instrumented/$VERSION/android-all-instrumented-$VERSION.jar"; then
+              echo "Downloaded Robolectric runtime from $base"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Could not download the Robolectric runtime"
+          exit 1
+
       - name: Run unit tests
         run: |
           for attempt in 1 2 3; do
