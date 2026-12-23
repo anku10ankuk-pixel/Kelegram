@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.WifiTethering
@@ -109,6 +110,14 @@ fun HomeScreen(
             ModalDrawerSheet {
                 DrawerContent(
                     profile = state.profile,
+                    onNewChat = {
+                        scope.launch { drawerState.close() }
+                        onNewChat(false)
+                    },
+                    onNewChannel = {
+                        scope.launch { drawerState.close() }
+                        onNewChat(true)
+                    },
                     onOpenPersonas = {
                         scope.launch { drawerState.close() }
                         onOpenPersonas()
@@ -377,6 +386,8 @@ private fun MiniAction(
 @Composable
 private fun DrawerContent(
     profile: ProfileEntity?,
+    onNewChat: () -> Unit,
+    onNewChannel: () -> Unit,
     onOpenPersonas: () -> Unit,
     onOpenNearby: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -414,7 +425,9 @@ private fun DrawerContent(
             )
         }
 
-        DrawerItem(stringResource(R.string.action_new_chat), Icons.Filled.Edit, onOpenPersonas)
+        DrawerItem(stringResource(R.string.action_new_chat), Icons.Filled.Edit, onNewChat)
+        DrawerItem(stringResource(R.string.action_new_channel), Icons.Filled.Group, onNewChannel)
+        DrawerItem(stringResource(R.string.personas_title), Icons.Filled.Person, onOpenPersonas)
         DrawerItem(stringResource(R.string.action_nearby), Icons.Filled.WifiTethering, onOpenNearby)
         DrawerItem(stringResource(R.string.settings_title), Icons.Filled.Settings, onOpenSettings)
         DrawerItem(stringResource(R.string.about_title), Icons.Filled.Info, onOpenAbout)

@@ -325,7 +325,7 @@ private fun ChatHeader(
             }
         }
 
-        Box {
+        if (state.members.size > 1) Box {
             TextButton(onClick = { senderMenuOpen = true }) {
                 Text(
                     text = state.sender?.displayName?.split(" ")?.firstOrNull() ?: "",
