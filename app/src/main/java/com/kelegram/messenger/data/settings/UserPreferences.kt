@@ -15,7 +15,8 @@ import kotlinx.coroutines.flow.map
 /** User facing settings stored locally with DataStore. */
 data class AppSettings(
     val language: AppLanguage = AppLanguage.ENGLISH,
-    val theme: ThemeMode = ThemeMode.SYSTEM,
+    val theme: ThemeMode = ThemeMode.LIGHT,
+    val wallpaper: Wallpaper = Wallpaper.DOODLES,
 )
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(
@@ -33,7 +34,10 @@ class UserPreferences(private val context: Context) {
                 language = AppLanguage.fromTag(preferences[KEY_LANGUAGE]),
                 theme = preferences[KEY_THEME]
                     ?.let { stored -> ThemeMode.entries.firstOrNull { it.name == stored } }
-                    ?: ThemeMode.SYSTEM,
+                    ?: ThemeMode.LIGHT,
+                wallpaper = preferences[KEY_WALLPAPER]
+                    ?.let { stored -> Wallpaper.entries.firstOrNull { it.name == stored } }
+                    ?: Wallpaper.DOODLES,
             )
         }
 
@@ -49,8 +53,15 @@ class UserPreferences(private val context: Context) {
         }
     }
 
+    suspend fun setWallpaper(wallpaper: Wallpaper) {
+        context.settingsDataStore.edit { preferences ->
+            preferences[KEY_WALLPAPER] = wallpaper.name
+        }
+    }
+
     private companion object {
         val KEY_LANGUAGE = stringPreferencesKey("language")
         val KEY_THEME = stringPreferencesKey("theme")
+        val KEY_WALLPAPER = stringPreferencesKey("wallpaper")
     }
 }

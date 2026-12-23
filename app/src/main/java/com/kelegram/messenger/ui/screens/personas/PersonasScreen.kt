@@ -43,9 +43,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kelegram.messenger.R
 import com.kelegram.messenger.data.local.PersonaEntity
+import com.kelegram.messenger.ui.components.Avatar
 import com.kelegram.messenger.ui.components.ConfirmDialog
 import com.kelegram.messenger.ui.components.EmptyState
-import com.kelegram.messenger.ui.components.InitialsAvatar
 import com.kelegram.messenger.ui.components.PersonaEditorDialog
 
 /** Manage the local identities that can author messages. */
@@ -181,7 +181,7 @@ private fun PersonaListRow(
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        InitialsAvatar(
+        Avatar(
             name = persona.displayName,
             colorSeed = persona.colorSeed,
             size = 46.dp,

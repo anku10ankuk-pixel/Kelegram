@@ -37,7 +37,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.kelegram.messenger.BuildConfig
 import com.kelegram.messenger.R
-import com.kelegram.messenger.ui.components.SimulationBadge
 
 /** Static information about the app and its offline, simulated nature. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -113,27 +112,6 @@ fun AboutScreen(onBack: () -> Unit) {
                 textAlign = TextAlign.Start,
                 modifier = Modifier.fillMaxWidth(),
             )
-            Spacer(Modifier.height(20.dp))
-            Surface(
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    SimulationBadge()
-                    Spacer(Modifier.height(10.dp))
-                    Text(
-                        text = stringResource(R.string.about_simulation_title),
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.about_simulation_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
             Spacer(Modifier.height(20.dp))
             Text(
                 text = stringResource(R.string.about_features_title),

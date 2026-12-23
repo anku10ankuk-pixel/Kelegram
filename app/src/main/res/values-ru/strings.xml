@@ -1,93 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <string name="app_name">Kelegram</string>
     <string name="app_tagline">Офлайн-мессенджер</string>
-
-    <!-- Common actions -->
     <string name="action_cancel">Отмена</string>
     <string name="action_save">Сохранить</string>
     <string name="action_delete">Удалить</string>
     <string name="action_create">Создать</string>
     <string name="action_close">Закрыть</string>
-    <string name="action_edit">Редактировать</string>
-    <string name="action_change">Изменить</string>
-
-    <!-- Simulation transparency -->
-    <string name="badge_simulation">Подделка</string>
-    <string name="simulation_banner_chat">Симуляция · Сообщения хранятся только на этом устройстве.</string>
-    <string name="simulation_banner_channel">Симуляция · Посты канала создаются локально.</string>
-
-    <!-- Login -->
+    <string name="action_edit">Изменить</string>
+    <string name="action_clear">Очистить</string>
+    <string name="action_search">Поиск</string>
+    <string name="action_back">Назад</string>
+    <string name="action_more">Ещё</string>
+    <string name="action_new_chat">Новый чат</string>
+    <string name="action_new_channel">Новый канал</string>
+    <string name="action_nearby">Устройства рядом</string>
     <string name="login_title">Добро пожаловать в Kelegram</string>
-    <string name="login_subtitle">Создайте локальный профиль, чтобы общаться офлайн со своими персонами.</string>
+    <string name="login_subtitle">Создайте профиль, а затем общайтесь со своими персонами или с устройствами рядом.</string>
     <string name="login_name_label">Ваше имя</string>
-    <string name="login_name_placeholder">напр. Елена Ковалёва</string>
+    <string name="login_name_placeholder">напр. Иван Петров</string>
     <string name="login_phone_label">Номер телефона</string>
-    <string name="login_phone_hint" tools:ignore="TypographyDashes">+7 912 345-67-89</string>
+    <string name="login_phone_hint">+7 999 123-45-67</string>
     <string name="login_continue">Продолжить</string>
     <string name="login_error_name">Введите имя</string>
     <string name="login_error_phone">Введите номер телефона</string>
     <string name="login_virtual_number_title">Виртуальный номер</string>
-    <string name="login_virtual_number_desc">SMS не нужны. Сгенерируйте случайный номер для этого локального профиля.</string>
-    <string name="login_offline_note">Работает полностью офлайн. Данные не покидают ваше устройство.</string>
-
-    <!-- Virtual number -->
+    <string name="login_virtual_number_desc">Без SMS. Сгенерируйте случайный номер для этого профиля.</string>
+    <string name="login_offline_note">Работает полностью офлайн. Ничего не покидает устройство, пока вы сами не отправите это телефону рядом.</string>
     <string name="virtual_number_title">Генератор виртуальных номеров</string>
-    <string name="virtual_number_desc">Номера случайны и существуют только в приложении.</string>
-    <string name="virtual_number_regenerate">Сгенерировать другой</string>
+    <string name="virtual_number_desc">Номера случайны и существуют только внутри приложения.</string>
+    <string name="virtual_number_regenerate">Сгенерировать ещё</string>
     <string name="virtual_number_apply">Использовать этот номер</string>
-    <string name="virtual_number_applied">Номер обновлён</string>
     <string name="region_ukraine">Украина</string>
     <string name="region_russia">Россия</string>
     <string name="region_usa">Соединённые Штаты</string>
     <string name="region_uk">Великобритания</string>
     <string name="region_poland">Польша</string>
-
-    <!-- Home -->
-    <string name="home_title">Kelegram</string>
-    <string name="home_search_hint">Поиск чатов</string>
-    <string name="home_empty_title">Чатов пока нет</string>
-    <string name="home_empty_text">Создайте чат или канал и начните общение от имени любой персоны.</string>
-    <string name="home_no_results">Ничего не найдено</string>
-    <string name="chat_no_messages">Сообщений пока нет</string>
-
-    <!-- Drawer -->
-    <string name="drawer_new_chat">Новый чат</string>
-    <string name="drawer_new_channel">Новый канал</string>
-    <string name="drawer_personas">Персоны и контакты</string>
-    <string name="drawer_settings">Настройки</string>
-    <string name="drawer_about">О Kelegram</string>
-    <string name="drawer_simulation_note">Локальный симуляционный профиль</string>
-
-    <!-- Chat -->
-    <string name="chat_input_hint">Сообщение</string>
-    <string name="chat_sending_as">Отправляет</string>
-    <string name="chat_sender_sheet_title">Отправить сообщение от имени</string>
-    <string name="chat_menu_clear_history">Очистить историю</string>
-    <string name="chat_menu_delete">Удалить чат</string>
-    <string name="chat_delete_title">Удалить этот чат?</string>
-    <string name="chat_delete_text">Все сообщения этого чата будут удалены с устройства.</string>
-    <string name="chat_clear_title">Очистить историю?</string>
-    <string name="chat_clear_text">Сообщения будут удалены, чат останется.</string>
-    <string name="chat_empty_title">Сообщений пока нет</string>
-    <string name="chat_empty_text">Напишите первое сообщение и выберите персону отправителя.</string>
-    <string name="chat_not_found">Чат не найден</string>
-    <string name="chat_today">Сегодня</string>
-    <string name="chat_yesterday">Вчера</string>
-    <plurals name="members_count">
-        <item quantity="one">%d участник</item>
-        <item quantity="few">%d участника</item>
-        <item quantity="many">%d участников</item>
-        <item quantity="other">%d участника</item>
-    </plurals>
-    <plurals name="subscribers_count">
-        <item quantity="one">%d подписчик</item>
-        <item quantity="few">%d подписчика</item>
-        <item quantity="many">%d подписчиков</item>
-        <item quantity="other">%d подписчика</item>
-    </plurals>
-
-    <!-- New chat -->
+    <string name="home_search_hint">Поиск</string>
+    <string name="folder_all">Все</string>
+    <string name="folder_personal">Личные</string>
+    <string name="folder_channels">Каналы</string>
+    <string name="folder_nearby">Рядом</string>
+    <string name="empty_chats_title">Чатов пока нет</string>
+    <string name="empty_chats_body">Создайте чат и начните писать от имени любой персоны.</string>
+    <string name="empty_channels_title">Каналов пока нет</string>
+    <string name="empty_channels_body">Создайте канал, чтобы публиковать новости для локальной аудитории.</string>
+    <string name="empty_nearby_title">Рядом нет устройств</string>
+    <string name="empty_nearby_body">Включите «Рядом», чтобы найти другие телефоны с Kelegram через Bluetooth и Wi-Fi Direct.</string>
+    <string name="drawer_version">Kelegram 2.0</string>
+    <string name="composer_hint">Сообщение</string>
+    <string name="composer_attach">Прикрепить</string>
+    <string name="composer_send">Отправить</string>
+    <string name="composer_record">Записать голосовое</string>
+    <string name="composer_cancel_recording">Отменить запись</string>
+    <string name="composer_stop_recording">Отправить голосовое</string>
+    <string name="chat_clear_history">Очистить историю</string>
+    <string name="chat_clear_history_confirm">Все сообщения в этом чате будут удалены.</string>
+    <string name="chat_delete">Удалить чат</string>
+    <string name="status_typing">печатает</string>
+    <string name="status_online">в сети</string>
+    <string name="status_offline">не в сети</string>
+    <string name="status_members">%1$d участников</string>
+    <string name="status_subscribers">%1$d подписчиков</string>
+    <string name="status_last_seen">был(а) недавно</string>
+    <string name="time_today">Сегодня</string>
+    <string name="time_yesterday">Вчера</string>
+    <string name="message_photo">Фото</string>
+    <string name="message_video">Видео</string>
+    <string name="message_voice">Голосовое сообщение</string>
+    <string name="message_roundel">Видеосообщение</string>
+    <string name="message_file">Файл</string>
+    <string name="attach_gallery">Галерея</string>
+    <string name="attach_file">Файл</string>
+    <string name="attach_roundel">Видеосообщение</string>
     <string name="new_chat_title">Новый чат</string>
     <string name="new_channel_title">Новый канал</string>
     <string name="new_chat_type_chat">Чат</string>
@@ -99,16 +84,13 @@
     <string name="new_chat_add_persona">Добавить персону</string>
     <string name="new_chat_error_name">Введите название</string>
     <string name="new_chat_error_members">Выберите хотя бы одну персону</string>
-    <string name="new_chat_simulation_note">Каждый созданный чат помечается как симуляция.</string>
-    <string name="new_chat_hint">Отправителя можно сменить в чате в любое время.</string>
-
-    <!-- Personas -->
+    <string name="new_chat_hint">Отправителя можно сменить в чате в любой момент.</string>
     <string name="personas_title">Персоны и контакты</string>
     <string name="personas_subtitle">Локальные личности, от имени которых можно писать.</string>
     <string name="personas_empty_title">Персон пока нет</string>
     <string name="personas_empty_text">Добавьте персону, чтобы писать от её имени.</string>
     <string name="persona_new_title">Новая персона</string>
-    <string name="persona_edit_title">Редактировать персону</string>
+    <string name="persona_edit_title">Изменить персону</string>
     <string name="persona_name_label">Имя</string>
     <string name="persona_phone_label">Телефон</string>
     <string name="persona_bio_label">О себе (необязательно)</string>
@@ -116,53 +98,61 @@
     <string name="persona_owner_badge">Вы</string>
     <string name="persona_delete_title">Удалить персону?</string>
     <string name="persona_delete_text">Ранее отправленные сообщения сохранят имя автора.</string>
-
-    <!-- Settings -->
     <string name="settings_title">Настройки</string>
     <string name="settings_language">Язык</string>
-    <string name="settings_language_desc">Применяется сразу во всём приложении.</string>
-    <string name="settings_appearance">Оформление</string>
-    <string name="settings_theme_system">Системная</string>
-    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_light">Классическая светлая</string>
     <string name="settings_theme_dark">Тёмная</string>
-    <string name="settings_virtual_number">Виртуальный номер</string>
-    <string name="settings_virtual_number_desc">Сгенерируйте случайный номер телефона для локального профиля.</string>
-    <string name="settings_personas">Персоны и контакты</string>
-    <string name="settings_personas_desc">Личности, доступные как отправители.</string>
-    <string name="settings_data">Данные</string>
-    <string name="settings_clear_data">Удалить все локальные данные</string>
-    <string name="settings_clear_data_desc">Удаляет профиль, персоны, чаты и сообщения.</string>
-    <string name="settings_clear_data_confirm_title">Удалить все данные?</string>
-    <string name="settings_clear_data_confirm_text">Это действие нельзя отменить. Приложение вернётся к экрану настройки.</string>
-    <string name="settings_about">О приложении</string>
+    <string name="settings_theme_night_blue">Ночная синяя</string>
+    <string name="settings_wallpaper">Фон чата</string>
+    <string name="wallpaper_doodles">Узоры</string>
+    <string name="wallpaper_plain">Однотонный</string>
+    <string name="wallpaper_gradient">Градиент</string>
+    <string name="settings_number">Виртуальный номер</string>
+    <string name="settings_number_hint">Случайный номер, существующий только в приложении</string>
+    <string name="settings_number_generate">Сгенерировать</string>
+    <string name="settings_chats">Чаты</string>
+    <string name="settings_data">Данные и память</string>
+    <string name="settings_clear_data">Очистить все локальные данные</string>
+    <string name="settings_clear_data_confirm">Будут удалены профиль, персоны, чаты, сообщения и медиа. Отменить это невозможно.</string>
     <string name="settings_version">Версия %1$s</string>
-    <string name="settings_offline_note">Без интернета, аккаунтов и отслеживания.</string>
     <string name="language_name_en">English</string>
     <string name="language_name_uk">Українська</string>
     <string name="language_name_ru">Русский</string>
-
-    <!-- Profile -->
-    <string name="profile_title">Редактировать профиль</string>
+    <string name="nearby_title">Устройства рядом</string>
+    <string name="nearby_start">Включить поиск</string>
+    <string name="nearby_scanning">Поиск устройств Kelegram рядом…</string>
+    <string name="nearby_found">Найдено устройств: %1$d</string>
+    <string name="nearby_grant">Разрешить доступ</string>
+    <string name="nearby_permission_body">Kelegram нужен доступ к Bluetooth и Wi-Fi Direct, чтобы найти устройства рядом.</string>
+    <string name="nearby_permission_hint">Интернет не используется. Соединения локальные и прямые.</string>
+    <string name="nearby_bluetooth">Bluetooth</string>
+    <string name="nearby_wifi">Wi-Fi Direct</string>
+    <string name="nearby_settings_hint">Обмен сообщениями и файлами с телефонами рядом</string>
+    <string name="peer_found">Доступен</string>
+    <string name="peer_connecting">Подключение…</string>
+    <string name="peer_connected">Подключено</string>
+    <string name="peer_failed">Не удалось подключиться</string>
+    <string name="peer_connect">Подключить</string>
+    <string name="peer_open_chat">Открыть чат</string>
+    <string name="roundel_permission_body">Для записи видеосообщений нужен доступ к камере и микрофону.</string>
+    <string name="roundel_flip">Сменить камеру</string>
+    <string name="roundel_hint">Нажмите кнопку, чтобы записать круглое видео. Нажмите ещё раз, чтобы отправить.</string>
+    <string name="profile_title">Изменить профиль</string>
     <string name="profile_name_label">Имя</string>
     <string name="profile_username_label">Имя пользователя</string>
     <string name="profile_bio_label">О себе</string>
     <string name="profile_phone_label">Номер телефона</string>
     <string name="profile_error_name">Введите имя</string>
     <string name="profile_username_hint">username</string>
-
-    <!-- About -->
     <string name="about_title">О Kelegram</string>
-    <string name="about_intro">Kelegram — это полностью офлайн-мессенджер для локальных разговоров, каналов и персон. Всё хранится в локальной базе данных на этом устройстве.</string>
-    <string name="about_simulation_title">Уведомление о симуляции</string>
-    <string name="about_simulation_body">Каждый чат, канал и сообщение в Kelegram являются локальной симуляцией. Ничего не отправляется через интернет, настоящие номера телефонов и SMS не используются. Пометка «Подделка» всегда видна в каждом разговоре.</string>
+    <string name="about_intro">Kelegram — мессенджер, работающий офлайн: чаты, каналы и персоны хранятся в локальной базе, а телефоны рядом обмениваются данными напрямую через Bluetooth и Wi-Fi Direct.</string>
     <string name="about_features_title">Что внутри</string>
-    <string name="about_feature_chats">Чаты и каналы с локальной историей</string>
-    <string name="about_feature_personas">Персоны для отправки сообщений от их имени</string>
-    <string name="about_feature_languages">Мгновенное переключение между английским, украинским и русским</string>
-    <string name="about_feature_numbers">Генератор виртуальных номеров телефона</string>
-    <string name="about_footer">Создано на Kotlin и Jetpack Compose.</string>
-
-    <!-- Demo content -->
+    <string name="about_feature_chats">Чаты и каналы с полной локальной историей</string>
+    <string name="about_feature_personas">Персоны, от имени которых можно писать</string>
+    <string name="about_feature_languages">Английский, украинский и русский с мгновенным переключением</string>
+    <string name="about_feature_numbers">Генератор виртуальных номеров</string>
+    <string name="about_footer">Создано на Kotlin, Jetpack Compose и Nearby Connections.</string>
     <string name="seed_chat_design">Дизайн-команда</string>
     <string name="seed_chat_design_about">Локальный групповой чат для макетов и ревью</string>
     <string name="seed_channel_title">Новости Kelegram</string>
@@ -171,20 +161,14 @@
     <string name="seed_bio_designer">Продуктовый дизайнер</string>
     <string name="seed_bio_developer">Android-разработчик</string>
     <string name="seed_bio_manager">Менеджер сообщества</string>
-    <string name="seed_msg_design_1">Привет! Новый макет чата готов?</string>
-    <string name="seed_msg_design_2">Почти. Покажу финальные экраны вечером.</string>
+    <string name="seed_msg_design_1">Привет! Макет нового чата уже готов?</string>
+    <string name="seed_msg_design_2">Почти. Сегодня вечером пришлю финальные экраны.</string>
     <string name="seed_msg_design_3">Офлайн-режим работает отлично, всё остаётся на устройстве.</string>
-    <string name="seed_msg_design_4">Отлично. Завтра выпускаем обновление.</string>
-    <string name="seed_msg_channel_1">Добро пожаловать в Новости Kelegram. Каждый пост здесь симулируется локально.</string>
-    <string name="seed_msg_channel_2">Версия 1.0: каналы, персоны и мгновенное переключение языка.</string>
+    <string name="seed_msg_design_4">Отлично. Выпускаем обновление завтра.</string>
+    <string name="seed_msg_channel_1">Добро пожаловать в Новости Kelegram. Посты хранятся на вашем устройстве.</string>
+    <string name="seed_msg_channel_2">Версия 2.0: медиа, голосовые, видеосообщения и чаты рядом.</string>
     <string name="seed_msg_alex_1">Через минуту пришлю последнюю сборку.</string>
     <string name="seed_msg_alex_2">Спасибо! Уже проверяю.</string>
-
-    <!-- Accessibility -->
-    <string name="cd_open_menu">Открыть меню</string>
-    <string name="cd_search">Поиск</string>
     <string name="cd_back">Назад</string>
-    <string name="cd_send">Отправить сообщение</string>
-    <string name="cd_new_chat">Новый чат</string>
     <string name="cd_generate_number">Сгенерировать виртуальный номер</string>
 </resources>

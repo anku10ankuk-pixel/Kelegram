@@ -48,9 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kelegram.messenger.R
-import com.kelegram.messenger.ui.components.InitialsAvatar
+import com.kelegram.messenger.ui.components.Avatar
 import com.kelegram.messenger.ui.components.PersonaEditorDialog
-import com.kelegram.messenger.ui.components.SimulationBadge
 import com.kelegram.messenger.ui.theme.LocalKelegramColors
 
 /** Creates a chat or channel with a title, description and member personas. */
@@ -192,7 +191,7 @@ fun NewChatScreen(
                         .padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    InitialsAvatar(
+                    Avatar(
                         name = persona.displayName,
                         colorSeed = persona.colorSeed,
                         size = 40.dp,
@@ -224,22 +223,6 @@ fun NewChatScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Outlined.SmartToy,
-                            contentDescription = null,
-                            tint = colors.badgeContent,
-                            modifier = Modifier.size(16.dp),
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        SimulationBadge()
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.new_chat_simulation_note),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                     Spacer(Modifier.height(4.dp))
                     Text(
                         text = stringResource(R.string.new_chat_hint),

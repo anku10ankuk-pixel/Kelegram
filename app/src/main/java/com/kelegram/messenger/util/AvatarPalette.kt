@@ -20,6 +20,15 @@ object AvatarPalette {
 
     fun colorFor(seed: Int): Color = colors[((seed % colors.size) + colors.size) % colors.size]
 
+    /** Two tones of the same hue for the diagonal avatar gradient. */
+    fun gradientFor(seed: Int): List<Color> {
+        val base = colorFor(seed)
+        return listOf(
+            base.copy(red = (base.red * 1.12f).coerceAtMost(1f), green = (base.green * 1.12f).coerceAtMost(1f), blue = (base.blue * 1.12f).coerceAtMost(1f)),
+            base.copy(red = base.red * 0.82f, green = base.green * 0.82f, blue = base.blue * 0.82f),
+        )
+    }
+
     fun initialsOf(name: String): String {
         val words = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
         return when (words.size) {

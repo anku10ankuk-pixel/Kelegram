@@ -9,8 +9,12 @@ object Routes {
     const val PERSONAS = "personas"
     const val EDIT_PROFILE = "edit_profile"
     const val ABOUT = "about"
+    const val NEARBY = "nearby"
+    const val ROUNDEL = "roundel/{chatId}"
 
     fun chat(chatId: Long): String = "chat/$chatId"
 
     fun newChat(isChannel: Boolean): String = "new_chat/$isChannel"
+
+    fun roundel(chatId: Long): String = "roundel/$chatId"
 }

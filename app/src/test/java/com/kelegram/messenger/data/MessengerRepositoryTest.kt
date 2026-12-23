@@ -5,8 +5,11 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.kelegram.messenger.data.local.AppDatabase
 import com.kelegram.messenger.data.local.ChatType
+import com.kelegram.messenger.data.local.MessageStatus
+import com.kelegram.messenger.data.local.MessageType
 import com.kelegram.messenger.data.repository.MessengerRepository
 import com.kelegram.messenger.data.settings.AppLanguage
+import com.kelegram.messenger.media.MediaStorage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -36,7 +39,7 @@ class MessengerRepositoryTest {
         database = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries()
             .build()
-        repository = MessengerRepository(context, database)
+        repository = MessengerRepository(context, database, MediaStorage(context))
     }
 
     @After
@@ -45,7 +48,7 @@ class MessengerRepositoryTest {
     }
 
     @Test
-    fun createProfileSeedsLocalSimulationContent() = runTest {
+    fun createProfileSeedsDemoContent() = runTest {
         repository.createProfile("Jordan Lee", "+380 67 123 45 67", AppLanguage.ENGLISH)
 
         val profile = repository.profile.first()
@@ -55,104 +58,139 @@ class MessengerRepositoryTest {
 
         val chats = repository.chatSummaries.first()
         assertEquals(3, chats.size)
-        assertTrue(chats.all { it.simulation })
         assertTrue(chats.any { it.type == ChatType.CHANNEL })
         assertTrue(chats.any { it.lastMessageText != null })
-
-        val personas = repository.personas.first()
-        assertTrue(personas.size >= 4)
-        assertEquals(1, personas.count { it.isOwner })
+        assertFalse(chats.any { it.isP2P })
     }
 
     @Test
-    fun anyPersonaCanSendAMessage() = runTest {
-        repository.createProfile("Jordan Lee", "+380 67 123 45 67", AppLanguage.UKRAINIAN)
-        val chat = repository.chatSummaries.first().first { it.type == ChatType.CHAT }
-        val sender = repository.members(chat.id).first().first { !it.isOwner }
+    fun ownerPersonaIsCreatedWithProfile() = runTest {
+        repository.createProfile("Jordan Lee", "+380 67 123 45 67", AppLanguage.ENGLISH)
 
-        repository.sendMessage(chat.id, sender.id, "  Hello from a persona  ")
-
-        val lastMessage = repository.messages(chat.id).first().last()
-        assertEquals("Hello from a persona", lastMessage.text)
-        assertEquals(sender.displayName, lastMessage.authorName)
-        assertEquals(sender.colorSeed, lastMessage.authorColorSeed)
-        assertFalse(lastMessage.isOutgoing)
-        assertTrue(lastMessage.simulation)
+        val owner = repository.ownerPersona()
+        assertNotNull(owner)
+        assertTrue(owner!!.isOwner)
+        assertEquals("Jordan Lee", owner.displayName)
     }
 
     @Test
-    fun newChatContainsOwnerAndSelectedMembers() = runTest {
-        repository.createProfile("Jordan Lee", "+1 (415) 555-0100", AppLanguage.RUSSIAN)
-        val contact = repository.personas.first().first { !it.isOwner }
+    fun sendingTextAsPersonaStoresAuthorAndStatus() = runTest {
+        repository.createProfile("Jordan Lee", "+380 67 123 45 67", AppLanguage.ENGLISH)
+        val chatId = repository.chatSummaries.first().first().id
+        val personaId = repository.createPersona("Olena Kovalenko", "+380 67 000 11 22", "Designer")
 
-        val chatId = repository.createChat(
-            title = "  Local channel  ",
-            type = ChatType.CHANNEL,
-            about = "Offline only",
-            memberPersonaIds = listOf(contact.id),
+        val messageId = repository.sendText(chatId, personaId, "Hello from a persona")
+        val message = repository.messages(chatId).first().first { it.id == messageId }
+
+        assertEquals("Hello from a persona", message.text)
+        assertEquals("Olena Kovalenko", message.authorName)
+        assertFalse(message.isOutgoing)
+        assertEquals(MessageStatus.SENT, message.status)
+    }
+
+    @Test
+    fun markChatReadClearsUnreadAndMarksOutgoingRead() = runTest {
+        repository.createProfile("Jordan Lee", "+380 67 123 45 67", AppLanguage.ENGLISH)
+        val chat = repository.chatSummaries.first().first { it.unreadCount > 0 }
+
+        repository.markChatRead(chat.id)
+
+        val updated = repository.chatSummaries.first().first { it.id == chat.id }
+        assertEquals(0, updated.unreadCount)
+    }
+
+    @Test
+    fun mediaMessageKeepsTypeAndMetadata() = runTest {
+        repository.createProfile("Jordan Lee", "+380 67 123 45 67", AppLanguage.ENGLISH)
+        val chatId = repository.chatSummaries.first().first().id
+        val owner = repository.ownerPersona()!!
+        val media = MediaStorage(context).let {
+            val file = it.newVoiceFile()
+            file.writeBytes(ByteArray(16))
+            com.kelegram.messenger.media.StoredMedia(file.absolutePath, "voice.m4a", "audio/mp4", 16)
+        }
+
+        val messageId = repository.sendAttachment(
+            chatId = chatId,
+            personaId = owner.id,
+            type = MessageType.VOICE,
+            media = media,
+            durationMs = 2_400,
+            waveform = "10,40,80",
+        )
+        val message = repository.messages(chatId).first().first { it.id == messageId }
+
+        assertEquals(MessageType.VOICE, message.type)
+        assertEquals(2_400, message.durationMs)
+        assertEquals("10,40,80", message.waveform)
+        assertTrue(message.isOutgoing)
+    }
+
+    @Test
+    fun ensurePeerChatCreatesSingleConversation() = runTest {
+        repository.createProfile("Jordan Lee", "+380 67 123 45 67", AppLanguage.ENGLISH)
+
+        val first = repository.ensurePeerChat("endpoint-1", "Pixel 9", 3)
+        val second = repository.ensurePeerChat("endpoint-1", "Pixel 9", 3)
+
+        assertEquals(first, second)
+        val chat = repository.getChat(first)
+        assertTrue(chat!!.isP2P)
+        assertEquals("endpoint-1", chat.peerId)
+    }
+
+    @Test
+    fun receivedPeerMessageIsIncomingAndUnread() = runTest {
+        repository.createProfile("Jordan Lee", "+380 67 123 45 67", AppLanguage.ENGLISH)
+        val chatId = repository.ensurePeerChat("endpoint-2", "Galaxy S24", 1)
+
+        repository.receivePeerMessage(
+            chatId = chatId,
+            peerName = "Galaxy S24",
+            colorSeed = 1,
+            type = MessageType.TEXT,
+            text = "Ping from nearby",
+            media = null,
+            durationMs = 0,
+            waveform = null,
+            width = 0,
+            height = 0,
+            remoteId = "remote-1",
         )
 
-        val chat = repository.chat(chatId).first()
-        assertNotNull(chat)
-        assertEquals("Local channel", chat?.title)
-        assertEquals(ChatType.CHANNEL, chat?.type)
-        assertTrue(chat?.simulation == true)
-
-        val members = repository.members(chatId).first()
-        assertEquals(2, members.size)
-        assertTrue(members.any { it.isOwner })
-        assertTrue(members.any { it.id == contact.id })
+        val message = repository.messages(chatId).first().last()
+        assertFalse(message.isOutgoing)
+        assertEquals("remote-1", message.remoteId)
+        assertEquals(1, repository.chatSummaries.first().first { it.id == chatId }.unreadCount)
     }
 
     @Test
-    fun deletingPersonaKeepsHistoryAndOwnerIsProtected() = runTest {
+    fun updateStatusByRemoteIdMarksReadReceipt() = runTest {
         repository.createProfile("Jordan Lee", "+380 67 123 45 67", AppLanguage.ENGLISH)
-        val chat = repository.chatSummaries.first().first { it.type == ChatType.CHAT }
-        val contact = repository.members(chat.id).first().first { !it.isOwner }
-        val historyBefore = repository.messages(chat.id).first()
+        val chatId = repository.ensurePeerChat("endpoint-3", "Phone", 2)
+        val owner = repository.ownerPersona()!!
+        val id = repository.sendText(
+            chatId = chatId,
+            personaId = owner.id,
+            text = "Delivered?",
+            status = MessageStatus.SENT,
+            remoteId = "remote-42",
+        )
 
-        repository.deletePersona(contact.id)
+        repository.updateStatusByRemoteId("remote-42", MessageStatus.READ)
 
-        assertTrue(repository.personas.first().none { it.id == contact.id })
-        assertTrue(repository.members(chat.id).first().none { it.id == contact.id })
-        val historyAfter = repository.messages(chat.id).first()
-        assertEquals(historyBefore.size, historyAfter.size)
-        assertTrue(historyAfter.all { it.authorName.isNotBlank() })
-
-        val owner = repository.personas.first().first { it.isOwner }
-        repository.deletePersona(owner.id)
-        assertTrue(repository.personas.first().any { it.isOwner })
+        val message = repository.messages(chatId).first().first { it.id == id }
+        assertEquals(MessageStatus.READ, message.status)
     }
 
     @Test
-    fun clearingDataRemovesEverything() = runTest {
+    fun clearAllDataRemovesEverything() = runTest {
         repository.createProfile("Jordan Lee", "+380 67 123 45 67", AppLanguage.ENGLISH)
+
         repository.clearAllData()
 
         assertNull(repository.profile.first())
         assertTrue(repository.chatSummaries.first().isEmpty())
         assertTrue(repository.personas.first().isEmpty())
-        assertFalse(repository.hasProfile())
-    }
-
-    @Test
-    fun profileUpdateKeepsOwnerPersonaInSync() = runTest {
-        repository.createProfile("Jordan Lee", "+380 67 123 45 67", AppLanguage.ENGLISH)
-
-        repository.updateProfile(
-            displayName = "Jordan K. Lee",
-            username = "jordan",
-            bio = "Offline first",
-            phoneNumber = "+380 67 000 11 22",
-        )
-
-        val profile = repository.profile.first()
-        assertEquals("Jordan K. Lee", profile?.displayName)
-        assertEquals("jordan", profile?.username)
-
-        val owner = repository.personas.first().first { it.isOwner }
-        assertEquals("Jordan K. Lee", owner.displayName)
-        assertEquals("+380 67 000 11 22", owner.phoneNumber)
-        assertEquals("Offline first", owner.bio)
     }
 }

@@ -94,7 +94,7 @@ jobs:
           COMMIT: ${{ github.sha }}
           RUN_NUMBER: ${{ github.run_number }}
         run: |
-          NOTES=$(printf 'Automatic debug build of Kelegram.\n\n- Commit: %s\n- Version: %s\n- APK: kelegram-debug.apk (debug signed, Android 8.0+)\n\nEvery conversation in this build is a local simulation and carries the Simulation badge.' "$COMMIT" "$VERSION")
+          NOTES=$(printf 'Automatic debug build of Kelegram.\n\n- Commit: %s\n- Version: %s\n- APK: kelegram-debug.apk (debug signed, Android 8.0+)\n\nOffline chats, channels and personas, photos, video, files, voice and round video messages, three Telegram-style themes, English/Ukrainian/Russian UI and direct device-to-device messaging over Bluetooth and Wi-Fi Direct.' "$COMMIT" "$VERSION")
           gh release create "$TAG" artifacts/kelegram-debug.apk \
             --repo "${{ github.repository }}" \
             --title "Kelegram $VERSION (build $RUN_NUMBER)" \

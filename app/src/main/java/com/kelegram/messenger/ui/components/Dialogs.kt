@@ -252,7 +252,7 @@ fun PersonaRow(
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        InitialsAvatar(name = persona.displayName, colorSeed = persona.colorSeed, size = 40.dp)
+        Avatar(name = persona.displayName, colorSeed = persona.colorSeed, size = 40.dp)
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(text = persona.displayName, style = MaterialTheme.typography.bodyLarge)

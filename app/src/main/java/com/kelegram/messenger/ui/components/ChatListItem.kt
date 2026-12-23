@@ -1,110 +1,166 @@
 package com.kelegram.messenger.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Done
+import androidx.compose.material.icons.filled.DoneAll
 import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.VolumeOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kelegram.messenger.R
 import com.kelegram.messenger.data.local.ChatSummary
 import com.kelegram.messenger.data.local.ChatType
+import com.kelegram.messenger.data.local.MessageType
+import com.kelegram.messenger.ui.theme.kelegramColors
 import com.kelegram.messenger.util.TimeFormats
+import java.util.Locale
+import androidx.compose.ui.res.stringResource
 
-/** Row of the chat list: avatar, title with the simulation badge, preview and timestamp. */
+/** Row of the chat list: avatar, title, preview with delivery ticks and unread badge. */
 @Composable
 fun ChatListItem(
     summary: ChatSummary,
+    isOnline: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
 ) {
-    val locale = appLocale()
-    val todayLabel = stringResource(R.string.chat_today)
-    val yesterdayLabel = stringResource(R.string.chat_yesterday)
-    val emptyLabel = stringResource(R.string.chat_no_messages)
-
-    val timestamp = summary.lastMessageAt ?: summary.createdAt
-    val preview = when {
-        summary.lastMessageText == null -> emptyLabel
-        summary.type == ChatType.CHAT && summary.memberCount > 2 ->
-            "${summary.lastMessageAuthor}: ${summary.lastMessageText}"
-        else -> summary.lastMessageText
-    }
+    val colors = kelegramColors
+    val preview = previewText(summary)
 
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 7.dp),
+            .background(MaterialTheme.colorScheme.surface)
+            .padding(horizontal = 12.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        InitialsAvatar(name = summary.title, colorSeed = summary.colorSeed, size = 56.dp)
-        Spacer(Modifier.width(12.dp))
+        Avatar(
+            name = summary.title,
+            colorSeed = summary.colorSeed,
+            photoUri = summary.photoUri,
+            size = 56.dp,
+            shape = if (summary.type == ChatType.CHANNEL) AvatarShape.ROUNDED else AvatarShape.CIRCLE,
+            online = isOnline,
+        )
+
+        Spacer(Modifier.width(11.dp))
+
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = summary.title,
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f, fill = false),
                 )
-                if (summary.simulation) {
-                    Spacer(Modifier.width(6.dp))
-                    SimulationBadge(compact = true)
-                }
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = TimeFormats.chatTimestamp(
-                        timestamp = timestamp,
-                        locale = locale,
-                        todayLabel = todayLabel,
-                        yesterdayLabel = yesterdayLabel,
-                    ),
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                )
-            }
-            Spacer(Modifier.height(3.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = preview,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
+                Spacer(Modifier.width(6.dp))
                 if (summary.isPinned) {
-                    Spacer(Modifier.width(6.dp))
                     Icon(
                         imageVector = Icons.Filled.PushPin,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(14.dp),
+                        tint = colors.bubbleMetaIncoming,
+                        modifier = Modifier.size(13.dp),
                     )
                 }
+                if (summary.isMuted) {
+                    Icon(
+                        imageVector = Icons.Filled.VolumeOff,
+                        contentDescription = null,
+                        tint = colors.bubbleMetaIncoming,
+                        modifier = Modifier.size(13.dp),
+                    )
+                }
+                Spacer(Modifier.weight(1f))
+                summary.lastMessageAt?.let { timestamp ->
+                    Text(
+                        text = TimeFormats.chatTimestamp(
+                            timestamp = timestamp,
+                            locale = Locale.getDefault(),
+                            todayLabel = stringResource(R.string.time_today),
+                            yesterdayLabel = stringResource(R.string.time_yesterday),
+                        ),
+                        color = colors.bubbleMetaIncoming,
+                        fontSize = 12.sp,
+                    )
+                }
+            }
+
+            Spacer(Modifier.size(3.dp))
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (summary.lastMessageOutgoing == true) {
+                    Icon(
+                        imageVector = if (summary.isP2P) Icons.Filled.DoneAll else Icons.Filled.Done,
+                        contentDescription = null,
+                        tint = if (summary.isP2P) colors.tickRead else colors.bubbleMetaIncoming,
+                        modifier = Modifier.size(15.dp),
+                    )
+                    Spacer(Modifier.width(3.dp))
+                }
+                Text(
+                    text = preview,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.bubbleMetaIncoming,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
                 if (summary.unreadCount > 0) {
                     Spacer(Modifier.width(6.dp))
-                    UnreadBadge(count = summary.unreadCount)
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(if (summary.isMuted) colors.bubbleMetaIncoming else colors.unreadBadge)
+                            .padding(horizontal = if (summary.isMuted) 6.dp else 6.dp, vertical = 2.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = if (summary.isMuted) "" else summary.unreadCount.toString(),
+                            color = colors.unreadBadgeText,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun previewText(summary: ChatSummary): String {
+    val lastType = summary.lastMessageType
+    val text = summary.lastMessageText.orEmpty()
+    return when (lastType) {
+        MessageType.PHOTO -> stringResource(R.string.message_photo)
+        MessageType.VIDEO -> stringResource(R.string.message_video)
+        MessageType.VOICE -> stringResource(R.string.message_voice)
+        MessageType.ROUNDEL -> stringResource(R.string.message_roundel)
+        MessageType.FILE -> text.ifBlank { stringResource(R.string.message_file) }
+        MessageType.TEXT, null -> text
     }
 }

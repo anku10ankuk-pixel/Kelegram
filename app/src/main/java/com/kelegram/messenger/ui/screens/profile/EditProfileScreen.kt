@@ -36,9 +36,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kelegram.messenger.R
-import com.kelegram.messenger.ui.components.InitialsAvatar
 import com.kelegram.messenger.util.PhoneNumberGenerator
 import com.kelegram.messenger.util.PhoneRegion
+import com.kelegram.messenger.ui.components.Avatar
 
 /** Edits the local owner profile. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -89,7 +89,7 @@ fun EditProfileScreen(
             verticalArrangement = Arrangement.Top,
         ) {
             Spacer(Modifier.height(16.dp))
-            InitialsAvatar(
+            Avatar(
                 name = state.name,
                 colorSeed = state.colorSeed,
                 size = 88.dp,

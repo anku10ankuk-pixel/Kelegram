@@ -15,7 +15,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -33,12 +32,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kelegram.messenger.R
 import com.kelegram.messenger.data.settings.AppSettings
-import com.kelegram.messenger.data.settings.ThemeMode
 import com.kelegram.messenger.ui.navigation.KelegramNavHost
 import com.kelegram.messenger.ui.navigation.Routes
 import com.kelegram.messenger.ui.screens.AppViewModel
 import com.kelegram.messenger.ui.screens.StartState
 import com.kelegram.messenger.ui.theme.KelegramTheme
+import com.kelegram.messenger.ui.theme.isDark
 import com.kelegram.messenger.util.withLocale
 
 /**
@@ -52,29 +51,24 @@ fun KelegramRoot(activity: ComponentActivity) {
     val startState by appViewModel.startState.collectAsStateWithLifecycle()
 
     val settings = settingsState ?: AppSettings()
-    val systemDark = isSystemInDarkTheme()
-    val darkTheme = when (settings.theme) {
-        ThemeMode.SYSTEM -> systemDark
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK -> true
-    }
-
+    val dark = settings.theme.isDark()
     val locale = settings.language.locale
     val baseContext = LocalContext.current
     val localizedContext = remember(baseContext, locale) { baseContext.withLocale(locale) }
 
-    LaunchedEffect(darkTheme) {
+    LaunchedEffect(dark) {
         WindowCompat.getInsetsController(activity.window, activity.window.decorView).apply {
-            isAppearanceLightStatusBars = !darkTheme
-            isAppearanceLightNavigationBars = !darkTheme
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
         }
     }
 
     CompositionLocalProvider(
         LocalContext provides localizedContext,
         LocalConfiguration provides localizedContext.resources.configuration,
+        LocalAppSettings provides settings,
     ) {
-        KelegramTheme(darkTheme = darkTheme) {
+        KelegramTheme(theme = settings.theme) {
             Surface(
                 modifier = Modifier.fillMaxSize(),
                 color = MaterialTheme.colorScheme.background,
@@ -95,7 +89,7 @@ private fun SplashScreen() {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
                 modifier = Modifier
-                    .size(76.dp)
+                    .size(84.dp)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.primary),
                 contentAlignment = Alignment.Center,
@@ -104,7 +98,7 @@ private fun SplashScreen() {
                     imageVector = Icons.AutoMirrored.Filled.Send,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.size(34.dp),
+                    modifier = Modifier.size(38.dp),
                 )
             }
             Spacer(Modifier.height(16.dp))

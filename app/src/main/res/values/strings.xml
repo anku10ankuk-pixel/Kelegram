@@ -2,24 +2,21 @@
 <resources>
     <string name="app_name">Kelegram</string>
     <string name="app_tagline">Offline messenger</string>
-
-    <!-- Common actions -->
     <string name="action_cancel">Cancel</string>
     <string name="action_save">Save</string>
     <string name="action_delete">Delete</string>
     <string name="action_create">Create</string>
     <string name="action_close">Close</string>
     <string name="action_edit">Edit</string>
-    <string name="action_change">Change</string>
-
-    <!-- Simulation transparency -->
-    <string name="badge_simulation">Simulation</string>
-    <string name="simulation_banner_chat">Simulation · Messages are stored only on this device.</string>
-    <string name="simulation_banner_channel">Simulation · Channel posts are generated locally.</string>
-
-    <!-- Login -->
+    <string name="action_clear">Clear</string>
+    <string name="action_search">Search</string>
+    <string name="action_back">Back</string>
+    <string name="action_more">More</string>
+    <string name="action_new_chat">New chat</string>
+    <string name="action_new_channel">New channel</string>
+    <string name="action_nearby">Nearby devices</string>
     <string name="login_title">Welcome to Kelegram</string>
-    <string name="login_subtitle">Create a local profile to chat offline with your own personas.</string>
+    <string name="login_subtitle">Create a profile, then chat with your own personas or with devices nearby.</string>
     <string name="login_name_label">Your name</string>
     <string name="login_name_placeholder">e.g. Jordan Lee</string>
     <string name="login_phone_label">Phone number</string>
@@ -28,62 +25,54 @@
     <string name="login_error_name">Enter your name</string>
     <string name="login_error_phone">Enter a phone number</string>
     <string name="login_virtual_number_title">Virtual number</string>
-    <string name="login_virtual_number_desc">No SMS needed. Generate a random number for this local profile.</string>
-    <string name="login_offline_note">Works fully offline. Nothing leaves your device.</string>
-
-    <!-- Virtual number -->
+    <string name="login_virtual_number_desc">No SMS needed. Generate a random number for this profile.</string>
+    <string name="login_offline_note">Works fully offline. Nothing leaves your device unless you send it to a nearby phone.</string>
     <string name="virtual_number_title">Virtual number generator</string>
     <string name="virtual_number_desc">Numbers are random and exist only inside the app.</string>
     <string name="virtual_number_regenerate">Regenerate</string>
     <string name="virtual_number_apply">Use this number</string>
-    <string name="virtual_number_applied">Number updated</string>
     <string name="region_ukraine">Ukraine</string>
     <string name="region_russia">Russia</string>
     <string name="region_usa">United States</string>
     <string name="region_uk">United Kingdom</string>
     <string name="region_poland">Poland</string>
-
-    <!-- Home -->
-    <string name="home_title">Kelegram</string>
-    <string name="home_search_hint">Search chats</string>
-    <string name="home_empty_title">No chats yet</string>
-    <string name="home_empty_text">Create a chat or a channel and start messaging as any persona.</string>
-    <string name="home_no_results">Nothing found</string>
-    <string name="chat_no_messages">No messages yet</string>
-
-    <!-- Drawer -->
-    <string name="drawer_new_chat">New chat</string>
-    <string name="drawer_new_channel">New channel</string>
-    <string name="drawer_personas">Personas and contacts</string>
-    <string name="drawer_settings">Settings</string>
-    <string name="drawer_about">About Kelegram</string>
-    <string name="drawer_simulation_note">Local simulation profile</string>
-
-    <!-- Chat -->
-    <string name="chat_input_hint">Message</string>
-    <string name="chat_sending_as">Sending as</string>
-    <string name="chat_sender_sheet_title">Send message as</string>
-    <string name="chat_menu_clear_history">Clear history</string>
-    <string name="chat_menu_delete">Delete chat</string>
-    <string name="chat_delete_title">Delete this chat?</string>
-    <string name="chat_delete_text">All messages in this chat will be removed from this device.</string>
-    <string name="chat_clear_title">Clear history?</string>
-    <string name="chat_clear_text">Messages will be deleted, the chat itself stays.</string>
-    <string name="chat_empty_title">No messages yet</string>
-    <string name="chat_empty_text">Write the first message and pick any persona to send it.</string>
-    <string name="chat_not_found">Chat not found</string>
-    <string name="chat_today">Today</string>
-    <string name="chat_yesterday">Yesterday</string>
-    <plurals name="members_count">
-        <item quantity="one">%d member</item>
-        <item quantity="other">%d members</item>
-    </plurals>
-    <plurals name="subscribers_count">
-        <item quantity="one">%d subscriber</item>
-        <item quantity="other">%d subscribers</item>
-    </plurals>
-
-    <!-- New chat -->
+    <string name="home_search_hint">Search</string>
+    <string name="folder_all">All</string>
+    <string name="folder_personal">Personal</string>
+    <string name="folder_channels">Channels</string>
+    <string name="folder_nearby">Nearby</string>
+    <string name="empty_chats_title">No chats yet</string>
+    <string name="empty_chats_body">Create a chat and start messaging as any persona.</string>
+    <string name="empty_channels_title">No channels yet</string>
+    <string name="empty_channels_body">Create a channel to post updates to your local audience.</string>
+    <string name="empty_nearby_title">No devices nearby</string>
+    <string name="empty_nearby_body">Turn on Nearby to find other phones running Kelegram over Bluetooth and Wi-Fi Direct.</string>
+    <string name="drawer_version">Kelegram 2.0</string>
+    <string name="composer_hint">Message</string>
+    <string name="composer_attach">Attach</string>
+    <string name="composer_send">Send</string>
+    <string name="composer_record">Record voice message</string>
+    <string name="composer_cancel_recording">Cancel recording</string>
+    <string name="composer_stop_recording">Send voice message</string>
+    <string name="chat_clear_history">Clear history</string>
+    <string name="chat_clear_history_confirm">All messages in this chat will be deleted.</string>
+    <string name="chat_delete">Delete chat</string>
+    <string name="status_typing">typing</string>
+    <string name="status_online">online</string>
+    <string name="status_offline">offline</string>
+    <string name="status_members">%1$d members</string>
+    <string name="status_subscribers">%1$d subscribers</string>
+    <string name="status_last_seen">last seen recently</string>
+    <string name="time_today">Today</string>
+    <string name="time_yesterday">Yesterday</string>
+    <string name="message_photo">Photo</string>
+    <string name="message_video">Video</string>
+    <string name="message_voice">Voice message</string>
+    <string name="message_roundel">Video message</string>
+    <string name="message_file">File</string>
+    <string name="attach_gallery">Gallery</string>
+    <string name="attach_file">File</string>
+    <string name="attach_roundel">Video message</string>
     <string name="new_chat_title">New chat</string>
     <string name="new_channel_title">New channel</string>
     <string name="new_chat_type_chat">Chat</string>
@@ -95,10 +84,7 @@
     <string name="new_chat_add_persona">Add persona</string>
     <string name="new_chat_error_name">Enter a name</string>
     <string name="new_chat_error_members">Select at least one persona</string>
-    <string name="new_chat_simulation_note">Every chat you create is marked as a simulation.</string>
     <string name="new_chat_hint">You can switch the sender inside the chat at any time.</string>
-
-    <!-- Personas -->
     <string name="personas_title">Personas and contacts</string>
     <string name="personas_subtitle">Local identities you can message as.</string>
     <string name="personas_empty_title">No personas yet</string>
@@ -112,32 +98,46 @@
     <string name="persona_owner_badge">You</string>
     <string name="persona_delete_title">Delete persona?</string>
     <string name="persona_delete_text">Messages sent earlier keep their author name.</string>
-
-    <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_language">Language</string>
-    <string name="settings_language_desc">Applied instantly across the app.</string>
-    <string name="settings_appearance">Appearance</string>
-    <string name="settings_theme_system">System</string>
-    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_light">Classic Light</string>
     <string name="settings_theme_dark">Dark</string>
-    <string name="settings_virtual_number">Virtual number</string>
-    <string name="settings_virtual_number_desc">Generate a random phone number for your local profile.</string>
-    <string name="settings_personas">Personas and contacts</string>
-    <string name="settings_personas_desc">Identities available as message senders.</string>
-    <string name="settings_data">Data</string>
+    <string name="settings_theme_night_blue">Night Blue</string>
+    <string name="settings_wallpaper">Chat wallpaper</string>
+    <string name="wallpaper_doodles">Doodles</string>
+    <string name="wallpaper_plain">Plain</string>
+    <string name="wallpaper_gradient">Gradient</string>
+    <string name="settings_number">Virtual number</string>
+    <string name="settings_number_hint">Random number used only inside the app</string>
+    <string name="settings_number_generate">Generate</string>
+    <string name="settings_chats">Chats</string>
+    <string name="settings_data">Data and storage</string>
     <string name="settings_clear_data">Clear all local data</string>
-    <string name="settings_clear_data_desc">Deletes the profile, personas, chats and messages.</string>
-    <string name="settings_clear_data_confirm_title">Clear all data?</string>
-    <string name="settings_clear_data_confirm_text">This cannot be undone. The app returns to the setup screen.</string>
-    <string name="settings_about">About</string>
+    <string name="settings_clear_data_confirm">This deletes the profile, personas, chats, messages and media. It cannot be undone.</string>
     <string name="settings_version">Version %1$s</string>
-    <string name="settings_offline_note">No internet, no accounts, no tracking.</string>
     <string name="language_name_en">English</string>
     <string name="language_name_uk">Українська</string>
     <string name="language_name_ru">Русский</string>
-
-    <!-- Profile -->
+    <string name="nearby_title">Nearby devices</string>
+    <string name="nearby_start">Turn on nearby</string>
+    <string name="nearby_scanning">Scanning for Kelegram devices nearby…</string>
+    <string name="nearby_found">%1$d devices found</string>
+    <string name="nearby_grant">Allow nearby access</string>
+    <string name="nearby_permission_body">Kelegram needs Bluetooth and Wi-Fi Direct access to find devices around you.</string>
+    <string name="nearby_permission_hint">No internet is used. Connections are local and direct.</string>
+    <string name="nearby_bluetooth">Bluetooth</string>
+    <string name="nearby_wifi">Wi-Fi Direct</string>
+    <string name="nearby_settings_hint">Exchange messages and files with phones nearby</string>
+    <string name="peer_found">Available</string>
+    <string name="peer_connecting">Connecting…</string>
+    <string name="peer_connected">Connected</string>
+    <string name="peer_failed">Connection failed</string>
+    <string name="peer_connect">Connect</string>
+    <string name="peer_open_chat">Open chat</string>
+    <string name="roundel_permission_body">Camera and microphone access is required to record video messages.</string>
+    <string name="roundel_flip">Switch camera</string>
+    <string name="roundel_hint">Tap the button to record a round video message. Tap again to send.</string>
     <string name="profile_title">Edit profile</string>
     <string name="profile_name_label">Name</string>
     <string name="profile_username_label">Username</string>
@@ -145,20 +145,14 @@
     <string name="profile_phone_label">Phone number</string>
     <string name="profile_error_name">Enter a name</string>
     <string name="profile_username_hint">username</string>
-
-    <!-- About -->
     <string name="about_title">About Kelegram</string>
-    <string name="about_intro">Kelegram is a fully offline messenger for local conversations, channels and personas. Everything is stored in a local database on this device.</string>
-    <string name="about_simulation_title">Simulation notice</string>
-    <string name="about_simulation_body">Every chat, channel and message created in Kelegram is a local simulation. Nothing is sent over the internet, and no real phone numbers or SMS are used. The Simulation badge stays visible on every conversation.</string>
+    <string name="about_intro">Kelegram is an offline-first messenger: chats, channels and personas live in a local database, and nearby phones talk to each other directly over Bluetooth and Wi-Fi Direct.</string>
     <string name="about_features_title">What is inside</string>
-    <string name="about_feature_chats">Chats and channels with local history</string>
+    <string name="about_feature_chats">Chats and channels with full local history</string>
     <string name="about_feature_personas">Personas to send messages on behalf of</string>
-    <string name="about_feature_languages">Instant switching between English, Ukrainian and Russian</string>
+    <string name="about_feature_languages">English, Ukrainian and Russian with instant switching</string>
     <string name="about_feature_numbers">Virtual phone number generator</string>
-    <string name="about_footer">Built with Kotlin and Jetpack Compose.</string>
-
-    <!-- Demo content -->
+    <string name="about_footer">Built with Kotlin, Jetpack Compose and Nearby Connections.</string>
     <string name="seed_chat_design">Design Crew</string>
     <string name="seed_chat_design_about">Local group chat for mockups and reviews</string>
     <string name="seed_channel_title">Kelegram News</string>
@@ -171,16 +165,10 @@
     <string name="seed_msg_design_2">Almost. I will share the final screens tonight.</string>
     <string name="seed_msg_design_3">Offline mode works great, everything stays on the device.</string>
     <string name="seed_msg_design_4">Nice. Let us ship the update tomorrow.</string>
-    <string name="seed_msg_channel_1">Welcome to Kelegram News. Every post here is simulated locally.</string>
-    <string name="seed_msg_channel_2">Version 1.0: channels, personas and instant language switching.</string>
+    <string name="seed_msg_channel_1">Welcome to Kelegram News. Posts are stored on your device.</string>
+    <string name="seed_msg_channel_2">Version 2.0: media, voice messages, video notes and nearby chats.</string>
     <string name="seed_msg_alex_1">Sending you the latest build in a minute.</string>
     <string name="seed_msg_alex_2">Thanks! Checking it now.</string>
-
-    <!-- Accessibility -->
-    <string name="cd_open_menu">Open menu</string>
-    <string name="cd_search">Search</string>
     <string name="cd_back">Back</string>
-    <string name="cd_send">Send message</string>
-    <string name="cd_new_chat">New chat</string>
     <string name="cd_generate_number">Generate virtual number</string>
 </resources>

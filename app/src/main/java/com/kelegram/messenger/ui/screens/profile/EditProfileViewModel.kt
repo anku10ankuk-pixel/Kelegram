@@ -74,6 +74,7 @@ class EditProfileViewModel : ViewModel() {
                 username = current.username,
                 bio = current.bio,
                 phoneNumber = current.phone,
+                photoUri = null,
             )
             _state.update { it.copy(saved = true) }
         }

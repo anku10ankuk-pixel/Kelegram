@@ -5,13 +5,31 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-/** Kind of a local conversation. */
+/** Kind of a conversation. */
 enum class ChatType {
     CHAT,
     CHANNEL,
 }
 
-/** The single local owner profile stored on this device. */
+/** Payload carried by a message. */
+enum class MessageType {
+    TEXT,
+    PHOTO,
+    VIDEO,
+    FILE,
+    VOICE,
+    ROUNDEL,
+}
+
+/** Delivery state shown as ticks next to outgoing messages. */
+enum class MessageStatus {
+    SENDING,
+    SENT,
+    DELIVERED,
+    READ,
+}
+
+/** The single owner profile stored on this device. */
 @Entity(tableName = "profiles")
 data class ProfileEntity(
     @PrimaryKey val id: Long = OWNER_ID,
@@ -21,6 +39,7 @@ data class ProfileEntity(
     val bio: String,
     val colorSeed: Int,
     val createdAt: Long,
+    val photoUri: String? = null,
 ) {
     companion object {
         const val OWNER_ID = 1L
@@ -37,9 +56,10 @@ data class PersonaEntity(
     val colorSeed: Int,
     val isOwner: Boolean = false,
     val createdAt: Long,
+    val photoUri: String? = null,
 )
 
-/** A chat or channel. Every row is a local simulation. */
+/** A chat, channel or peer-to-peer conversation with a nearby device. */
 @Entity(tableName = "chats")
 data class ChatEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0L,
@@ -51,7 +71,9 @@ data class ChatEntity(
     val isPinned: Boolean = false,
     val isMuted: Boolean = false,
     val unreadCount: Int = 0,
-    val simulation: Boolean = true,
+    val photoUri: String? = null,
+    val isP2P: Boolean = false,
+    val peerId: String? = null,
 )
 
 @Entity(
@@ -80,8 +102,8 @@ data class ChatMemberEntity(
 )
 
 /**
- * A message. The author name and color are snapshotted so history survives
- * persona edits and deletions.
+ * A message. Author details are snapshotted so history survives persona edits,
+ * and reply targets are copied for the same reason.
  */
 @Entity(
     tableName = "messages",
@@ -93,7 +115,7 @@ data class ChatMemberEntity(
             onDelete = ForeignKey.CASCADE,
         ),
     ],
-    indices = [Index(value = ["chatId", "timestamp"])],
+    indices = [Index(value = ["chatId", "timestamp"]), Index("remoteId")],
 )
 data class MessageEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0L,
@@ -104,5 +126,18 @@ data class MessageEntity(
     val text: String,
     val timestamp: Long,
     val isOutgoing: Boolean,
-    val simulation: Boolean = true,
+    val type: MessageType = MessageType.TEXT,
+    val mediaUri: String? = null,
+    val mediaMime: String? = null,
+    val mediaName: String? = null,
+    val mediaSize: Long = 0L,
+    val durationMs: Long = 0L,
+    val waveform: String? = null,
+    val width: Int = 0,
+    val height: Int = 0,
+    val replyToId: Long? = null,
+    val replyToAuthor: String? = null,
+    val replyToText: String? = null,
+    val status: MessageStatus = MessageStatus.SENT,
+    val remoteId: String? = null,
 )
