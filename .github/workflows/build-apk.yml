@@ -36,19 +36,41 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --stacktrace
-
+      # Maven Central occasionally answers 429 to shared runner IPs, so every
+      # Gradle invocation is retried before the job is allowed to fail.
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: |
+          for attempt in 1 2 3; do
+            if ./gradlew assembleDebug --stacktrace; then
+              exit 0
+            fi
+            echo "::warning::assembleDebug failed on attempt ${attempt}, retrying in 30s"
+            sleep 30
+          done
+          echo "::error::assembleDebug failed after 3 attempts"
+          exit 1
+
+      - name: Run unit tests
+        run: |
+          for attempt in 1 2 3; do
+            if ./gradlew testDebugUnitTest --stacktrace; then
+              exit 0
+            fi
+            echo "::warning::testDebugUnitTest failed on attempt ${attempt}, retrying in 30s"
+            sleep 30
+          done
+          echo "::error::testDebugUnitTest failed after 3 attempts"
+          exit 1
 
       - name: Collect APK
+        if: always()
         run: |
           mkdir -p artifacts
           cp app/build/outputs/apk/debug/app-debug.apk artifacts/kelegram-debug.apk
           ls -lh artifacts
 
       - name: Upload APK artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kelegram-debug-apk
